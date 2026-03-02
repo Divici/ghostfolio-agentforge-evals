@@ -1,0 +1,21 @@
+{
+  "name": "ghostfolio-agentforge-evals",
+  "version": "1.0.0",
+  "description": "Reusable eval dataset and runner toolkit for the Ghostfolio AgentForge AI agent",
+  "private": false,
+  "license": "AGPL-3.0",
+  "type": "module",
+  "scripts": {
+    "eval:golden": "node ./scripts/run-golden-evals.mjs ./evals/golden_data.yaml",
+    "eval:agent:mvp": "node ./scripts/run-agent-evals.mjs",
+    "eval:gated": "node ./scripts/run-evals-gated.mjs ./evals/golden_data.yaml ./evals/scenarios.yaml",
+    "eval:coverage": "node ./scripts/run-scenario-coverage.mjs ./evals/scenarios.yaml",
+    "test": "node --test ./scripts/golden-eval-helpers.test.mjs ./scripts/golden-eval-router.test.mjs"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

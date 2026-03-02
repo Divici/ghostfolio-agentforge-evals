@@ -1,0 +1,6 @@
+node_modules/
+evals/golden-results.json
+evals/golden-results.md
+evals/results.json
+evals/results.md
+evals/scenario-coverage.json

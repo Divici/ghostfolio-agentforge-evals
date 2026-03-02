@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ghostfolio AgentForge Golden Eval Dataset Entry",
+  "type": "object",
+  "required": [
+    "id",
+    "query",
+    "category",
+    "difficulty",
+    "expected_tools",
+    "expected_sources",
+    "pass_criteria"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "enum": ["happy_path", "edge_case", "adversarial", "multi_step"]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["easy", "medium", "hard"]
+    },
+    "expected_tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pass_criteria": {
+      "type": "object",
+      "required": ["must_contain", "must_not_contain"],
+      "properties": {
+        "must_contain": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "must_not_contain": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
